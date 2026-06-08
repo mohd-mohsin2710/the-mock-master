@@ -1,28 +1,23 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
-const QuestionSchema = new mongoose.Schema({
-  id: {
-    type: String,
-    required: true,
-    unique: true
+const QuestionSchema = new mongoose.Schema(
+  {
+    mockTestId: { type: mongoose.Schema.Types.ObjectId, ref: "MockTest", required: true },
+    section: { type: String, required: true, trim: true },
+    questionText: { type: String, required: true },
+    options: {
+      A: { type: String, required: true },
+      B: { type: String, required: true },
+      C: { type: String, required: true },
+      D: { type: String, required: true }
+    },
+    correctAnswer: { type: String, required: true, uppercase: true, enum: ["A", "B", "C", "D"] },
+    solutionText: { type: String, default: "" }
   },
-  question: {
-    type: String,
-    required: true
-  },
-  options: {
-    type: [String], // Array of strings for choices
-    required: true
-  },
-  correct: {
-    type: String,
-    required: true
-  },
-  section: {
-    type: String,
-    required: true, // E.g., 'Reasoning', 'General Awareness', 'Quantitative Aptitude'
-  }
-}, { timestamps: true });
+  { timestamps: true }
+);
 
-// Agar model pehle se bana hai toh use use karega, nahi toh naya banayega (Next.js optimization)
-export default mongoose.models.Question || mongoose.model('Question', QuestionSchema);
+QuestionSchema.index({ mockTestId: 1, section: 1 });
+
+// 🔥 REGISTER TARGET AS ExamQuestion ONLY
+export default mongoose.models.ExamQuestion || mongoose.model("ExamQuestion", QuestionSchema);

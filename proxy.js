@@ -33,5 +33,5 @@ export default withAuth(
 
 // 🛠️ CONFIG: Next.js ko batao ki kis-kis paths par ye middleware check lagana hai
 export const config = {
-  matcher: ["/dashboard/:path*", "/login", "/register"],
+  matcher: ["/dashboard/:path*","/admin/:path*", "/login", "/register"],
 };
